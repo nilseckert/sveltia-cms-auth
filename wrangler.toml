@@ -1,14 +1,21 @@
 # Cloudflare Worker „sveltia-cms-auth“ – Login per Klick für Sveltia CMS.
 # Ein Worker für beliebig viele Websites, siehe README.md.
 #
-# Zugangsdaten gehören NICHT hierher, sondern ins Cloudflare-Dashboard
-# (Settings → Variables and Secrets): GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ALLOWED_DOMAINS.
-# Mit `keep_vars` überschreibt ein Deploy die dort gesetzten Variablen nicht.
+# Die Variablen unten sind die Quelle der Wahrheit: Jeder Deploy setzt sie so.
+# Das GITHUB_CLIENT_SECRET gehört NICHT hierher, sondern nur ins Cloudflare-Dashboard
+# (Settings → Variables and Secrets, Typ „Secret“). Secrets bleiben bei Deploys erhalten.
 
 name = "sveltia-cms-auth"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 keep_vars = true
+
+[vars]
+# Client ID der GitHub App „Sveltia CMS Login“. Nicht geheim: Sie steht ohnehin in jeder Login-Weiterleitung.
+GITHUB_CLIENT_ID = "Iv23liIAea58X9NVSp4o"
+# Websites, die den Login nutzen dürfen, durch Komma getrennt. Neue Website = hier anhängen.
+# *.negmbh.workers.dev deckt die Cloudflare-Vorschauen der Feature-Branches ab.
+ALLOWED_DOMAINS = "www.sieben-zwerge-waldkindergarten.de, sieben-zwerge-waldkindergarten.de, *.negmbh.workers.dev"
 
 # Builds von anderen Branches als main laufen über `wrangler preview` und brauchen diesen Block.
 [previews]
