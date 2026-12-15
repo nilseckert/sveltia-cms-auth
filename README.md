@@ -32,18 +32,20 @@ https://github.com/sveltia/sveltia-cms-auth#how-to-use-it
      (*Any account*, sobald ein Repo einer Organisation gehört)
    - Client ID notieren, ein Client Secret erzeugen
    - App installieren → *Only select repositories* → die Website-Repos auswählen
-3. **Worker-Variablen** (Cloudflare → sveltia-cms-auth → Settings → Variables and Secrets):
-   - `GITHUB_CLIENT_ID` – Client ID der App
-   - `GITHUB_CLIENT_SECRET` – Client Secret, als **Secret**
-   - `ALLOWED_DOMAINS` – alle Domains, deren CMS sich anmelden darf (siehe unten)
+3. **Variablen:**
+   - `GITHUB_CLIENT_ID` und `ALLOWED_DOMAINS` stehen in `wrangler.toml` unter `[vars]`.
+     Jeder Deploy setzt sie so; Änderungen im Dashboard würden beim nächsten Deploy überschrieben.
+   - `GITHUB_CLIENT_SECRET` nur im Cloudflare-Dashboard (sveltia-cms-auth → Settings →
+     Variables and Secrets), Typ **Secret**. Es bleibt bei Deploys erhalten.
 
-Client ID und Secret gehören nur in Cloudflare, nie in ein Repository.
+Das Client Secret gehört nur in Cloudflare, nie in ein Repository. Die Client ID ist nicht geheim.
 
 ## Eine Website anschließen
 
 1. GitHub → Settings → Applications → *Installed GitHub Apps* → die App → *Configure* →
    das Repo der Website hinzufügen.
-2. Die Domain(s) der Website an `ALLOWED_DOMAINS` anhängen, kommagetrennt, z. B.:
+2. In `wrangler.toml` die Domain(s) der Website an `ALLOWED_DOMAINS` anhängen, kommagetrennt,
+   committen und pushen (Cloudflare deployt automatisch), z. B.:
    ```
    www.sieben-zwerge-waldkindergarten.de, sieben-zwerge-waldkindergarten.de, *.<SUBDOMAIN>.workers.dev
    ```
