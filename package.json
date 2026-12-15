@@ -1,27 +1,17 @@
 {
-  "name": "sveltia-cms-auth",
-  "version": "0.1.0",
-  "license": "MIT",
-  "type": "module",
+  "name": "sveltia-cms-auth-worker",
+  "version": "0.0.0",
   "private": true,
+  "type": "module",
+  "description": "Login per Klick für Sveltia CMS – bindet den offiziellen Sveltia CMS Authenticator unverändert ein",
   "scripts": {
-    "start": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "check": "pnpm run '/^check:.*/'",
-    "check:audit": "pnpm audit",
-    "check:cspell": "cspell --no-progress",
-    "check:prettier": "prettier --check .",
-    "check:eslint": "eslint ."
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "sveltia-cms-auth": "git+https://github.com/sveltia/sveltia-cms-auth.git#9b51c2d61a35fac2e432cda4414ea4d9159f06ea"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "cspell": "^10.7.0",
-    "eslint": "^9.39.5",
-    "eslint-config-airbnb-extended": "^3.3.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-jsdoc": "^65.7.4",
-    "globals": "^17.15.0",
-    "prettier": "^3.10.2",
-    "wrangler": "4.171.1"
+    "wrangler": "4.173.1"
   }
 }
