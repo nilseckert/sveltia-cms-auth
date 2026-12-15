@@ -62,6 +62,16 @@ Das Client Secret gehört nur in Cloudflare, nie in ein Repository. Die Client I
 Anmelden können sich alle, die Schreibrechte am jeweiligen Repo haben – und nur für Repos,
 auf denen die App installiert ist.
 
+
+## Fehlerbehebung
+
+**„Sie haben keinen Zugriff auf das Repository …“ direkt nach dem Login:** Der Login hat geklappt,
+aber die GitHub App ist für dieses Repo nicht installiert. Ein Login über eine GitHub App sieht nur
+Repos, auf denen die App installiert ist – auch eigene. Bei privaten Repos antwortet GitHub dann so,
+als gäbe es das Repo nicht. Abhilfe: github.com/settings/installations → die App → *Configure* →
+Repo hinzufügen → *Save*, dann im CMS neu anmelden. Wurden die Berechtigungen der App nachträglich
+geändert, müssen sie dort zusätzlich bestätigt werden.
+
 ## Updates
 
 Welcher Stand des Originals läuft, steht in `package.json` (Commit-Hash hinter `#`).
